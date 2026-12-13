@@ -1,0 +1,7 @@
+title: RadarMail Policies
+description: Public legal and policy documents for RadarMail
+lang: en
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true

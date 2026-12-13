@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>{{ page.title | default: site.title }}</title>
+    <meta name="description" content="{{ page.description | default: site.description }}" />
+    <style>
+      :root {
+        --rm-graphite: #1a2025;
+        --rm-graphite-muted: #3d454d;
+        --rm-forest: #2d5a4a;
+        --rm-forest-dark: #234a3d;
+        --rm-sage: #9ec9b8;
+        --rm-ivory: #f7f5f0;
+        --rm-surface: #ffffff;
+        --rm-border: #d4d8dd;
+        --rm-text: #1a1f24;
+        --rm-link: #2d5a4a;
+        --rm-link-hover: #234a3d;
+        --rm-focus: #2d5a4a;
+        --rm-max-width: 44rem;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+          sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.6;
+        color: var(--rm-text);
+        background: var(--rm-ivory);
+      }
+
+      .skip-link {
+        position: absolute;
+        left: 0.75rem;
+        top: -3rem;
+        z-index: 100;
+        padding: 0.5rem 0.75rem;
+        background: var(--rm-surface);
+        color: var(--rm-link);
+        border: 2px solid var(--rm-focus);
+        border-radius: 0.25rem;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .skip-link:focus {
+        top: 0.75rem;
+        outline: none;
+      }
+
+      .site-header {
+        background: linear-gradient(180deg, var(--rm-graphite) 0%, #14181c 100%);
+        color: var(--rm-sage);
+        padding: 1.25rem 1rem 1.5rem;
+        border-bottom: 3px solid var(--rm-forest);
+      }
+
+      .site-header__inner {
+        max-width: calc(var(--rm-max-width) + 2rem);
+        margin: 0 auto;
+      }
+
+      .site-header__kicker {
+        margin: 0 0 0.25rem;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--rm-sage);
+      }
+
+      .site-header__title {
+        margin: 0;
+        font-size: clamp(1.25rem, 4vw, 1.75rem);
+        font-weight: 700;
+        line-height: 1.25;
+        color: #f7f5f0;
+      }
+
+      main {
+        max-width: calc(var(--rm-max-width) + 2rem);
+        margin: 0 auto;
+        padding: 1.5rem 1rem 3rem;
+      }
+
+      .policy {
+        background: var(--rm-surface);
+        border: 1px solid var(--rm-border);
+        border-radius: 0.5rem;
+        padding: 1.5rem clamp(1rem, 3vw, 2rem);
+        box-shadow: 0 2px 12px rgba(26, 32, 37, 0.06);
+      }
+
+      .policy :is(h1, h2, h3, h4) {
+        line-height: 1.3;
+        color: var(--rm-graphite);
+        scroll-margin-top: 1rem;
+      }
+
+      .policy h1 {
+        font-size: clamp(1.5rem, 4vw, 1.875rem);
+        margin-top: 0;
+        border-bottom: 2px solid var(--rm-sage);
+        padding-bottom: 0.5rem;
+      }
+
+      .policy h2 {
+        font-size: clamp(1.2rem, 3vw, 1.4rem);
+        margin-top: 2rem;
+        padding-top: 0.25rem;
+        border-top: 1px solid var(--rm-border);
+      }
+
+      .policy h3 {
+        font-size: 1.05rem;
+        color: var(--rm-forest-dark);
+      }
+
+      .policy a {
+        color: var(--rm-link);
+        text-decoration-thickness: 0.08em;
+        text-underline-offset: 0.15em;
+      }
+
+      .policy a:hover {
+        color: var(--rm-link-hover);
+      }
+
+      .policy a:focus-visible {
+        outline: 3px solid var(--rm-focus);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      .policy hr {
+        border: 0;
+        border-top: 1px solid var(--rm-border);
+        margin: 2rem 0;
+      }
+
+      .policy table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.25rem;
+        font-size: 0.9375rem;
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .policy th,
+      .policy td {
+        border: 1px solid var(--rm-border);
+        padding: 0.5rem 0.65rem;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .policy th {
+        background: #e8ebe9;
+        color: var(--rm-graphite);
+        font-weight: 600;
+      }
+
+      .policy tr:nth-child(even) td {
+        background: #faf9f7;
+      }
+
+      .policy code {
+        font-size: 0.9em;
+        background: var(--rm-ivory);
+        padding: 0.1em 0.35em;
+        border-radius: 0.2em;
+        word-break: break-word;
+      }
+
+      .policy ul,
+      .policy ol {
+        padding-left: 1.35rem;
+      }
+
+      .policy li {
+        margin-bottom: 0.35rem;
+      }
+
+      .site-footer {
+        max-width: calc(var(--rm-max-width) + 2rem);
+        margin: 0 auto;
+        padding: 0 1rem 2rem;
+        font-size: 0.875rem;
+        color: var(--rm-graphite-muted);
+        text-align: center;
+      }
+
+      @media (min-width: 40rem) {
+        main {
+          padding-top: 2rem;
+        }
+
+        .policy table {
+          display: table;
+          overflow-x: visible;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to policy</a>
+    <header class="site-header" role="banner">
+      <div class="site-header__inner">
+        <p class="site-header__kicker">RadarMail</p>
+        <p class="site-header__title">Privacy Policy</p>
+      </div>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <article class="policy" aria-label="Privacy policy document">
+        {{ content }}
+      </article>
+    </main>
+    <footer class="site-footer" role="contentinfo">
+      <p>RadarMail Chrome Extension &middot; Policy hosted for Chrome Web Store disclosure</p>
+    </footer>
+  </body>
+</html>
